@@ -1,0 +1,122 @@
+
+> ioda-report-studio@0.3.0 test
+> node --test tests/*.test.cjs
+
+TAP version 13
+# Subtest: bgp: null is missing, zero is a recorded drop
+ok 1 - bgp: null is missing, zero is a recorded drop
+  ---
+  duration_ms: 1.570055
+  type: 'test'
+  ...
+# Subtest: gtr: null is missing, zero is a recorded drop
+ok 2 - gtr: null is missing, zero is a recorded drop
+  ---
+  duration_ms: 0.308398
+  type: 'test'
+  ...
+# Subtest: Google forecast: null is not zero and observed zero remains a drop
+ok 3 - Google forecast: null is not zero and observed zero remains a drop
+  ---
+  duration_ms: 0.218635
+  type: 'test'
+  ...
+# Subtest: Missing trailing observations cannot establish recovery
+ok 4 - Missing trailing observations cannot establish recovery
+  ---
+  duration_ms: 0.144104
+  type: 'test'
+  ...
+# Subtest: An all-null signal is retained and identified as no data
+ok 5 - An all-null signal is retained and identified as no data
+  ---
+  duration_ms: 0.288779
+  type: 'test'
+  ...
+# Subtest: BGP global drop is retained and no cross-country lookup is run
+ok 6 - BGP global drop is retained and no cross-country lookup is run
+  ---
+  duration_ms: 3.323402
+  type: 'test'
+  ...
+# Subtest: AP check ignores other countries BGP events
+ok 7 - AP check ignores other countries BGP events
+  ---
+  duration_ms: 1.019576
+  type: 'test'
+  ...
+# Subtest: Widespread AP-only drop is a possible glitch; independent BGP is retained
+ok 8 - Widespread AP-only drop is a possible glitch; independent BGP is retained
+  ---
+  duration_ms: 0.733391
+  type: 'test'
+  ...
+# Subtest: Readable UTC plus Turkmenistan local time; multi-zone and ASN avoid guessing
+ok 9 - Readable UTC plus Turkmenistan local time; multi-zone and ASN avoid guessing
+  ---
+  duration_ms: 13.612182
+  type: 'test'
+  ...
+# Subtest: Evidence and deterministic brief distinguish missing end from zero
+ok 10 - Evidence and deterministic brief distinguish missing end from zero
+  ---
+  duration_ms: 2.950318
+  type: 'test'
+  ...
+# Subtest: Window chart uses raw peak, preserves zeros and gaps, leaves detector unchanged
+ok 11 - Window chart uses raw peak, preserves zeros and gaps, leaves detector unchanged
+  ---
+  duration_ms: 0.953798
+  type: 'test'
+  ...
+# Subtest: Zero-only raw series has no meaningful peak percentage
+ok 12 - Zero-only raw series has no meaningful peak percentage
+  ---
+  duration_ms: 0.14146
+  type: 'test'
+  ...
+# Subtest: ASN deduplication preserves different ASNs and flags overlaps without asserting shared cause
+ok 13 - ASN deduplication preserves different ASNs and flags overlaps without asserting shared cause
+  ---
+  duration_ms: 0.33592
+  type: 'test'
+  ...
+# Subtest: No speculative cause in probing-only deterministic brief
+ok 14 - No speculative cause in probing-only deterministic brief
+  ---
+  duration_ms: 0.98217
+  type: 'test'
+  ...
+# Subtest: Country names resolve to API country codes before requesting raw data
+ok 15 - Country names resolve to API country codes before requesting raw data
+  ---
+  duration_ms: 1.386101
+  type: 'test'
+  ...
+# Subtest: Failed event endpoint is unknown, not a negative alert or a positive CSV value
+ok 16 - Failed event endpoint is unknown, not a negative alert or a positive CSV value
+  ---
+  duration_ms: 1.277249
+  type: 'test'
+  ...
+# Subtest: Evidence links use exact raw API request and require a claim and URL for outside evidence
+ok 17 - Evidence links use exact raw API request and require a claim and URL for outside evidence
+  ---
+  duration_ms: 0.983203
+  type: 'test'
+  ...
+# Subtest: Saved historical cases render both charts, packets, briefs and CSV without errors
+ok 18 - Saved historical cases render both charts, packets, briefs and CSV without errors
+  ---
+  duration_ms: 24.355486
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 113.487272

@@ -46,7 +46,7 @@ Go through the draft sentence by sentence, including table rows, the timeline an
 Then run these whole-document checks:
 
 - **Classification:** title and summary match `focus.classification` (`corroborated` / `needs-confirmation` / `suspected-artifact`).
-- **Times:** all in UTC, none converted to local time, no a.m./p.m.
+- **Times:** canonical times in UTC; summary local times allowed only when copied exactly from beginDisplay/endDisplay fields, never independently converted.
 - **People vs signals:** no percentage described as people, users, population or "the country".
 - **Recovery:** per signal; no claim that service or users were restored.
 - **Unknowns:** every entry in `packet.unknowns` appears in section 5.
@@ -87,3 +87,12 @@ Result rules:
 - `PASS` only if every claim is `SUPPORTED` and every whole-document check passes.
 
 A `PASS` means "ready for a human editor", never "ready to publish". Do not soften verdicts to be polite. Do not add claims of your own.
+
+Reject any claim that a missing sample equals zero or that simultaneous probing drops alone prove an IODA glitch.
+
+
+### Additional checks (v0.2.2)
+Reject claims that chart peak percentages equal historical-normal percentages or human impact. Reject speculative causes without external evidence. Overlapping ASN alerts are leads, not proof of duplication or a shared cause. Verify related network or regional claims against S5/S6 when available.
+
+
+**Final release audit:** Flag claims of no alerts when the alert API was unavailable, claims of normal connectivity from missing samples, and any unsupported source ID. Check that source links in the packet support the stated claim; external notes are supplied leads, not independent verification by Studio. Historical snapshots are not current validation.

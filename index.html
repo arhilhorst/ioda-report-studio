@@ -21,10 +21,10 @@
   --accent: #1d4e89;
   --accent-ink: #ffffff;
   --accent-soft: #e3ecf7;
-  --s-bgp: #2a78d6;
-  --s-ap: #eb6834;
-  --s-tel: #1baf7a;
-  --s-gtr: #eda100;
+  --s-bgp: #23864b;
+  --s-ap: #2877c7;
+  --s-tel: #d96b20;
+  --s-gtr: #7852b5;
   --st-outage: #d03b3b;
   --st-confirm: #fab219;
   --st-glitch: #8a94a1;
@@ -40,7 +40,7 @@
   :root:not([data-theme="light"]) {
     --bg: #0f141a; --panel: #161d25; --sunk: #1c242e; --ink: #e6ebf1; --ink-2: #aab5c2; --ink-3: #808c9a;
     --line: #2b3542; --line-2: #222b36; --accent: #8db6ee; --accent-ink: #0c1828; --accent-soft: #1c2b3f;
-    --s-bgp: #3987e5; --s-ap: #d95926; --s-tel: #199e70; --s-gtr: #c98500;
+    --s-bgp: #4ab76c; --s-ap: #579ced; --s-tel: #f29146; --s-gtr: #a58be3;
     --st-glitch: #77818e; --band: rgba(141, 182, 238, 0.07); --band-sel: rgba(141, 182, 238, 0.17);
     color-scheme: dark;
   }
@@ -48,7 +48,7 @@
 :root[data-theme="dark"] {
   --bg: #0f141a; --panel: #161d25; --sunk: #1c242e; --ink: #e6ebf1; --ink-2: #aab5c2; --ink-3: #808c9a;
   --line: #2b3542; --line-2: #222b36; --accent: #8db6ee; --accent-ink: #0c1828; --accent-soft: #1c2b3f;
-  --s-bgp: #3987e5; --s-ap: #d95926; --s-tel: #199e70; --s-gtr: #c98500;
+  --s-bgp: #4ab76c; --s-ap: #579ced; --s-tel: #f29146; --s-gtr: #a58be3;
   --st-glitch: #77818e; --band: rgba(141, 182, 238, 0.07); --band-sel: rgba(141, 182, 238, 0.17);
   color-scheme: dark;
 }
@@ -74,7 +74,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Top bar */
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 18px 16px; max-width: 1360px; margin: 0 auto; }
 .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brand svg { flex: none; }
+.brand-logo { flex: none; display: inline-flex; align-items: center; padding: 8px 10px; border-radius: 5px; background: #293b4d; }
+.brand-logo img { display: block; width: 108px; height: auto; }
+@media (max-width: 480px) { .brand { align-items: flex-start; gap: 9px; } .brand-logo { padding: 6px 8px; } .brand-logo img { width: 78px; } }
 .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
 .brand p { margin: 0; color: var(--ink-3); font-size: 13px; }
 .top .spacer { flex: 1; }
@@ -238,10 +240,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
 
 <header class="top">
   <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-      <path d="M17 2 30 9.5v15L17 32 4 24.5v-15z" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
-      <path d="M8 21h4l2.5-6 3 9 2.5-12 2.5 9H26" fill="none" stroke="var(--s-ap)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    </svg>
+    <span class="brand-logo"><img src="data:image/webp;base64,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" alt="IODA" width="663" height="215"></span>
     <div>
       <h1>IODA Report Studio</h1>
       <p>Evidence-first outage briefs for journalists, built from IODA's raw measurements</p>
@@ -266,8 +265,8 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
           </select>
         </div>
         <div class="field">
-          <label for="q-code">Code or name</label>
-          <input id="q-code" list="entity-options" placeholder="e.g. IR, Iran, 27653" required>
+          <label for="q-code">Country name / entity code</label>
+          <input id="q-code" list="entity-options" placeholder="e.g. Turkmenistan, TM, AS37518" required>
           <datalist id="entity-options"></datalist>
         </div>
         <div class="row2">
@@ -296,7 +295,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
 
     <section class="panel" aria-labelledby="h-notes">
       <h2 id="h-notes">Outside sources</h2>
-      <p class="note">Add what a reporter confirmed elsewhere: an operator statement, Cloudflare Radar, local news. Each becomes <span class="mono">[CORROBORATED E1…]</span> evidence in the brief and the LLM packet.</p>
+      <p class="note">Add what a reporter confirmed elsewhere: an operator statement, Cloudflare Radar, local news. Enter both the claim and its source URL. These are user-supplied leads, not independently verified by Studio. Notes are cleared when the selected event changes.</p>
       <div class="notes" id="notes"></div>
       <button type="button" class="btn small" id="add-note" style="margin-top:8px">Add a source</button>
     </section>
@@ -315,7 +314,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     <section class="panel">
       <div class="chart-head">
         <h3 id="chart-title">Signals as % of their normal level</h3>
-        <div class="legend" id="legend" role="group" aria-label="Show or hide signals"></div>
+        <label for="chart-scale" class="muted" style="font-size:12px">Chart scale</label><select id="chart-scale" aria-label="Chart scale"><option value="window">Selected-window peak (0–100%)</option><option value="normal">Historical normal (report scale)</option></select><div class="legend" id="legend" role="group" aria-label="Show or hide signals"></div>
       </div>
       <div id="chart-host"></div>
       <div class="caption" id="chart-caption"></div>
@@ -469,11 +468,11 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     { id: 'GLITCH-2026-10-18', name: 'Ireland (control)', sub: '18 Oct 2026 · IODA-wide glitch', q: ['country', 'IE', '2026-10-17T12:00Z', '2026-10-18T12:00Z'], focusClass: 'suspected-artifact' },
   ];
   const SIG_VAR = { bgp: 'var(--s-bgp)', 'ping-slash24': 'var(--s-ap)', 'merit-nt': 'var(--s-tel)', gtr: 'var(--s-gtr)' };
-  const CLASS_SHORT = { 'corroborated': 'Outage, 2+ signals', 'needs-confirmation': 'Needs confirmation', 'suspected-artifact': 'Likely IODA glitch' };
+  const CLASS_SHORT = { 'corroborated': 'Outage, 2+ signals', 'needs-confirmation': 'Needs confirmation', 'suspected-artifact': 'Possible probing glitch' };
 
   const state = {
     mode: 'checking', result: null, focusId: null, caseId: null,
-    writer: null, auditor: null, notes: [], hidden: new Set(),
+    writer: null, auditor: null, notes: [], hidden: new Set(), chartScale: 'window',
     sample: null, downloads: null, aiCtl: null, auditCtl: null,
     packet: null, draft: '', bundle: '', auditBundle: '', csv: '', ai: '', busy: false,
     audiences: null, audSel: ['newsroom'], lang: 'English',
@@ -546,12 +545,12 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
   function renderMethod() {
     const D = C.DEFAULTS, S = C.SIGNALS;
     $('#method').innerHTML = [
-      `"Normal" for each signal is its median over the ${D.baselineDays} days before the window. Google traffic uses IODA's own forecast instead, which models daily cycles.`,
-      `A reading counts as a drop when it is both ${S.bgp.k}×MAD below normal and at least this far under it: BGP ${S.bgp.minDrop * 100}%, probing ${S['ping-slash24'].minDrop * 100}%, telescope ${S['merit-nt'].minDrop * 100}%. Google: below IODA's forecast threshold and ${S.gtr.minDrop * 100}% under forecast.`,
+      `"Normal" means the median in the ${D.baselineDays} days before the window (or the selected window if prior data is insufficient). For Google, an expected traffic forecast accounts for daily cycles when available.`,
+      `A candidate must be unusually low compared with typical variation and at least this far below its reference: BGP ${S.bgp.minDrop * 100}%, probing ${S['ping-slash24'].minDrop * 100}%, telescope ${S['merit-nt'].minDrop * 100}%. Technical rule: BGP and probing ${S.bgp.k} scaled MADs, telescope ${S['merit-nt'].k}; Google below forecast threshold and ${S.gtr.minDrop * 100}% below expected traffic when a forecast is available.`,
       `Drops shorter than ${D.minSegmentMinutes} min are ignored. Drops within ${D.mergeToleranceMinutes} min of each other count as simultaneous.`,
-      `<b>Outage</b>: 2+ signals drop together and one of them is BGP or probing (IODA's rule, tightened after a false alarm in testing).`,
-      `<b>Likely IODA glitch</b>: ${D.artifactCountryThreshold}+ other countries show the same drop within ±${D.artifactWindowMinutes} min.`,
-      `Validated on 5 reference cases, 18/18 checks (data/validation).`,
+      `<b>Outage</b>: 2+ signals drop together and one of them is BGP or probing (Studio classification rule; requires editorial review).`,
+      `<b>Possible probing glitch</b>: ${D.artifactCountryThreshold}+ other countries show a probing drop within ±${D.artifactWindowMinutes} min; investigate before attributing it to IODA. BGP and Google missing values are gaps, not zero.`,
+      `Five saved reference cases are historical validation snapshots. Run npm run validate to revalidate live data without replacing the original cases.`,
     ].map((t) => `<li>${t}</li>`).join('');
   }
   function renderCases() {
@@ -672,6 +671,8 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     } finally { state.busy = false; renderMode(); }
   }
   function setResult(result) {
+    state.aiCtl?.abort(); state.auditCtl?.abort();
+    state.notes = []; renderNotes();
     state.result = result;
     const f = C.pickFocus(result); state.focusId = f ? f.id : null;
     state.ai = ''; $('#ai-text').value = ''; renderMd($('#ai-preview'), '');
@@ -698,13 +699,13 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
         ${r.severityScore ? `<span>IODA severity score ${Math.round(r.severityScore.overall).toLocaleString('en-US')} <span class="muted">(unitless)</span></span>` : ''}
         <a href="${esc(r.dashboardUrl)}" target="_blank" rel="noopener">Open in IODA dashboard ↗</a>
       </div>
-      <div class="verdicts">${pills}</div>${pub}
+      <div class="verdicts">${pills}</div>${r.generator !== `IODA Report Studio ${C.VERSION}` ? '<p class="note">Historical saved analysis: detection rules may differ. Rerun live to apply current rules.</p>' : ''}${pub}
       ${state.focusId ? '<button type="button" class="btn primary next-cta" id="cta-aud">Write a brief for an audience →</button>' : ''}`;
   }
 
   function renderLegend() {
     const r = state.result;
-    $('#legend').innerHTML = r.signals.filter((s) => s.status === 'ok').map((s) =>
+    $('#legend').innerHTML = r.signals.filter((s) => s.status === 'ok' || (r.series && r.series[s.ds])).map((s) =>
       `<button type="button" data-sig="${s.ds}" aria-pressed="${!state.hidden.has(s.ds)}"><i style="background:${SIG_VAR[s.ds]}"></i>${esc(C.SIGNALS[s.ds].short)}</button>`).join('');
   }
 
@@ -726,14 +727,17 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     const W = Math.max(300, Math.floor(host.clientWidth)); const narrow = W < 600;
     const H = narrow ? 250 : 310;
     const m = { l: 44, r: narrow ? 10 : 96, t: 24, b: 30 };
-    const x0 = r.query.from, x1 = r.query.until, yMax = 1.25;
+    const x0 = r.query.from, x1 = r.query.until;
+    const windowMode = state.chartScale === 'window';
+    const sigs = C.chartSeries(r, state.chartScale);
+    const shown = sigs.filter(s => !state.hidden.has(s.ds));
+    const peak = Math.max(1, ...shown.flatMap(s => s.ratios.filter(p => Number.isFinite(p.r)).map(p => p.r)));
+    const yMax = windowMode ? 1 : Math.max(1.25, Math.ceil(peak * 4) / 4);
     const pw = W - m.l - m.r, ph = H - m.t - m.b;
     const X = (t) => m.l + ((t - x0) / (x1 - x0)) * pw;
     const Y = (v) => m.t + (1 - Math.max(0, Math.min(v, yMax)) / yMax) * ph;
-    const sigs = r.signals.filter((s) => s.status === 'ok');
-    const shown = sigs.filter((s) => !state.hidden.has(s.ds));
-    let clipped = false;
-    let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="IODA signals for ${esc(r.entity.name)} as a percentage of their normal level, ${esc(C.fmtUTC(x0))} to ${esc(C.fmtUTC(x1))}">`;
+
+    let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="IODA signals for ${esc(r.entity.name)} as a percentage of ${windowMode ? 'their selected-window peak' : 'their normal level'}, ${esc(C.fmtUTC(x0))} to ${esc(C.fmtUTC(x1))}">`;
     svg += `<defs><clipPath id="plot"><rect x="${m.l}" y="${m.t - 2}" width="${pw}" height="${ph + 4}"/></clipPath></defs>`;
     // candidate bands
     for (const c of r.candidates) {
@@ -743,12 +747,12 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
       svg += `<text x="${a + 3}" y="${m.t - 8}" font-size="11" font-weight="${sel ? 600 : 400}" fill="${sel ? 'var(--ink)' : 'var(--ink-3)'}">${c.id}</text><title>${c.id}: ${esc(CLASS_SHORT[c.classification])}, ${esc(C.fmtUTC(c.begin))}, ${esc(C.fmtDuration(c.duration))}</title></g>`;
     }
     // grid
-    for (const v of [0, 0.25, 0.5, 0.75, 1]) {
+    for (const v of Array.from({length:5},(_,i)=> i*yMax/4)) {
       const y = Y(v);
       svg += `<line x1="${m.l}" x2="${m.l + pw}" y1="${y}" y2="${y}" stroke="${v === 1 ? 'var(--ink-3)' : 'var(--line-2)'}" stroke-width="1" ${v === 1 ? 'stroke-dasharray="4 4"' : ''}/>`;
-      svg += `<text x="${m.l - 8}" y="${y + 4}" font-size="11" text-anchor="end" fill="var(--ink-3)">${v * 100}%</text>`;
+      svg += `<text x="${m.l - 8}" y="${y + 4}" font-size="11" text-anchor="end" fill="var(--ink-3)">${Math.round(v * 100)}%</text>`;
     }
-    svg += `<text x="${m.l + 4}" y="${Y(1) - 5}" font-size="11" fill="var(--ink-3)">normal</text>`;
+    svg += `<text x="${m.l + 4}" y="${Y(1) - 5}" font-size="11" fill="var(--ink-3)">${windowMode ? "window peak" : "normal"}</text>`;
     // x ticks
     const step = niceStep(x1 - x0, pw);
     for (let t = Math.ceil(x0 / step) * step; t <= x1; t += step) {
@@ -763,15 +767,15 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
       let d = '', prev = null;
       for (const p of s.ratios) {
         if (p.r == null) { prev = null; continue; }
-        if (p.r > yMax) clipped = true;
-        const cmd = prev != null && p.t - prev <= s.step * 2.5 ? 'L' : 'M';
+
+        const cmd = prev != null && p.t - prev <= s.step * 1.1 ? 'L' : 'M';
         d += `${cmd}${X(p.t).toFixed(1)},${Y(p.r).toFixed(1)}`; prev = p.t;
       }
       svg += `<path d="${d}" fill="none" stroke="${SIG_VAR[s.ds]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
       const last = s.ratios.filter((p) => p.r != null).at(-1); if (last) ends.push({ ds: s.ds, y: Y(last.r), r: last.r });
     }
     // glitch-excluded readings
-    for (const c of r.candidates) for (const s of c.signals) if (s.minGlitch && !state.hidden.has(s.ds)) {
+    for (const c of r.candidates) for (const s of c.signals) if (!windowMode && s.minGlitch && !state.hidden.has(s.ds)) {
       const x = X(s.minGlitch.at), y = Y(s.minGlitch.rawMinRatio);
       svg += `<g><path d="M${x - 4},${y - 4}L${x + 4},${y + 4}M${x - 4},${y + 4}L${x + 4},${y - 4}" stroke="var(--ink-2)" stroke-width="2"/><title>Excluded: ${Math.round(s.minGlitch.rawMinRatio * 100)}% at ${esc(C.fmtUTC(s.minGlitch.at))}, when ${s.minGlitch.countries} other countries dropped at once (IODA glitch)</title></g>`;
     }
@@ -786,8 +790,10 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     svg += `<rect id="hover" x="${m.l}" y="${m.t}" width="${pw}" height="${ph}" fill="transparent"/>`;
     svg += '</svg>';
     host.innerHTML = svg + '<div class="tip" id="tip" hidden></div>';
-    $('#chart-caption').textContent = `Each line is a signal divided by its normal level (Google traffic: by IODA's forecast). Shaded bands are drops the detector found; click one to focus it.${clipped ? ' Readings above 125% are cut off at the top.' : ''} × marks a reading excluded as an IODA-wide glitch. Times UTC.`;
-    $('#chart-title').textContent = `${r.entity.name}: signals as % of their normal level`;
+    $('#chart-caption').textContent = windowMode
+      ? 'Each observed signal is divided by its own maximum raw value in the selected time window. Google shows observed traffic, including daily cycles. Missing samples are gaps; an all-zero or unavailable series has no positive peak. This display-only scale is not a percent of normal, people online, or a verified reproduction of the IODA dashboard. Shaded bands and report percentages use the separate historical-baseline detector. Times UTC.'
+      : `Each line is relative to the ${r.query.baselineDays}-day pre-window median (or window median if earlier data is insufficient); Google uses expected traffic when available. The vertical scale expands to show values above 100%; no values are clipped at 125%. Missing samples are gaps. Telescope can be noisy when its reference is small. Shaded bands show candidate drops. Times UTC.`;
+    $('#chart-title').textContent = `${r.entity.name}: signals as % of ${windowMode ? 'selected-window peak' : 'normal level'}`;
 
     const hover = $('#hover'), tip = $('#tip'), xh = $('#xhair');
     const nearest = (arr, t) => { let lo = 0, hi = arr.length - 1; while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid].t < t) lo = mid + 1; else hi = mid; } const a = arr[Math.max(0, lo - 1)], b = arr[lo]; return !a ? b : !b ? a : Math.abs(a.t - t) <= Math.abs(b.t - t) ? a : b; };
@@ -808,22 +814,23 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
   }
 
   function alertsCell(c) {
-    return C.CORE_SIGNALS.map((ds) => { const v = c.iodaAlerts[ds]; const k = C.SIGNALS[ds].tag; return v === true ? `<b>${k}✓</b>` : v === 'NA' ? '' : `<s>${k}·</s>`; }).filter(Boolean).join(' ');
+    return C.CORE_SIGNALS.map((ds) => { const v = c.iodaAlerts[ds]; const k = C.SIGNALS[ds].tag; return v === true ? `<b>${k}✓</b>` : v === 'NA' ? '' : v === 'UNKNOWN' ? `<span title="Alert API unavailable">${k}?</span>` : `<s>${k}·</s>`; }).filter(Boolean).join(' ');
   }
   function renderCandidates() {
     const r = state.result;
-    if (!r.candidates.length) { $('#cands').innerHTML = '<div class="empty">No signal fell below its drop threshold in this window. Check the IODA chart by eye before concluding nothing happened.</div>'; return; }
+    if (!r.candidates.length) { $('#cands').innerHTML = '<div class="empty">No qualifying drop candidate was detected in available data. Missing values do not establish normal connectivity; check the IODA chart.</div>'; return; }
     const rows = r.candidates.map((c) => `
       <tr class="pick ${c.id === state.focusId ? 'sel' : ''}" data-cand="${c.id}" tabindex="0" aria-selected="${c.id === state.focusId}">
         <td class="mono">${c.id}</td>
         <td><span class="pill" data-c="${c.classification}"><i></i>${esc(CLASS_SHORT[c.classification])}</span></td>
-        <td class="num">${esc(C.fmtUTC(c.begin))}</td>
-        <td class="num">${esc(C.fmtDuration(c.duration))}${c.ongoing ? ' <span class="muted">(ongoing)</span>' : ''}</td>
+        <td class="num">${esc(C.humanTime(c.begin,r))}</td>
+        <td class="num">${esc(C.fmtDuration(c.duration))}${c.ongoing ? ' <span class="muted">(recovery unverified)</span>' : ''}</td>
         <td><div class="sigchips">${c.signals.map((s) => `<span class="sig"><i style="background:${SIG_VAR[s.ds]}"></i>${esc(C.SIGNALS[s.ds].short)} <span class="num">${Math.round(s.minRatio * 100)}%</span>${s.minGlitch ? '<span class="muted" title="A lower glitch reading was excluded">*</span>' : ''}</span>`).join('')}</div></td>
         <td class="alerts">${alertsCell(c)}</td>
-        <td class="num">${c.artifact.checked ? `${c.artifact.maxSimultaneousCountries} ${c.artifact.maxSimultaneousCountries === 1 ? 'country' : 'countries'}` : '<span class="muted">not checked</span>'}</td>
+        <td class="num">${c.artifact.checked && c.artifact.datasource === 'ping-slash24' ? `${c.artifact.maxSimultaneousCountries} other ${c.artifact.maxSimultaneousCountries === 1 ? 'country' : 'countries'}` : c.signals.some(s => s.ds === 'ping-slash24') ? '<span class="muted">not checked</span>' : '<span class="muted">not applicable</span>'}</td>
+        <td>${esc(C.networkOverlapNote(c) || (c.related.asnChecked ? "No multiple-ASN alerts in returned summaries" : "Not verified"))}</td>
       </tr>`).join('');
-    $('#cands').innerHTML = `<table><thead><tr><th>ID</th><th>Verdict</th><th>Starts</th><th>Lasts</th><th>Lowest level per signal</th><th>IODA alerts</th><th>Same drop elsewhere</th></tr></thead><tbody>${rows}</tbody></table>`;
+    $('#cands').innerHTML = `<table><thead><tr><th>ID</th><th>Verdict</th><th>Starts</th><th>Lasts</th><th>Lowest level per signal</th><th>IODA alerts</th><th>Same probing drop elsewhere</th><th>Network overlap notes</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function fmtVal(v) { return v == null ? 'n/a' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v).toLocaleString('en-US') : (Math.round(v * 10) / 10).toLocaleString('en-US'); }
@@ -832,24 +839,26 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     const rows = r.signals.map((s) => {
       const m = C.SIGNALS[s.ds];
       if (s.status !== 'ok') return `<tr><td><span class="sig"><i style="background:${SIG_VAR[s.ds]}"></i>${esc(m.label)}</span></td><td colspan="4" class="muted">${esc(s.note)}</td></tr>`;
-      const normal = s.ds === 'gtr' && s.method && s.method.includes('forecast') ? 'IODA forecast' : `${fmtVal(s.baseline.median)} <span class="muted">${esc(m.unit)}</span>`;
+      const normal = '100%';
       return `<tr>
-        <td><span class="sig"><i style="background:${SIG_VAR[s.ds]}"></i>${esc(m.label)}</span></td>
-        <td class="num">${normal}</td>
-        <td class="num">${s.window.min ? `${Math.round(s.window.min.r * 100)}% <span class="muted">at ${esc(C.fmtUTC(s.window.min.t))}</span>` : 'n/a'}</td>
-        <td class="num">${Math.round(s.window.latest.r * 100)}%</td>
-        <td>${esc(m.mustNot)}</td>
+        <td><span class="sig"><i style="background:${SIG_VAR[s.ds]}"></i>${esc(m.label)}</span><div class="muted" style="font-size:11px">${esc(m.means)}</div></td>
+        <td class="num">${normal}<div class="muted" style="font-size:11px">${esc(s.ds === "gtr" && s.baseline?.scope?.includes("forecast") ? "Expected traffic for that time" : (s.baseline?.scope || "Reference level"))}</div></td>
+        <td class="num">${s.window.min ? `${Math.round(s.window.min.r * 100)}% <span class="muted">at ${esc(C.humanTime(s.window.min.t,r))}</span>` : 'n/a'}</td>
+        <td class="num">${s.window.latest.r == null ? 'Missing / unavailable' : C.pct(s.window.latest.r)}</td>
+        <td>${esc(m.mustNot)}${s.missingSamples > 0 ? `<div class="muted">${s.missingSamples} missing samples of ${s.expectedSamples}; not zero readings.</div>` : ''}</td>
       </tr>`;
     }).join('');
     $('#signals').innerHTML = `<table><thead><tr><th>Signal</th><th>Normal level</th><th>Lowest in window</th><th>At window end</th><th>Must not be read as</th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="caption">"Lowest in window" is the raw minimum, before glitch exclusion. The brief quotes per-drop lowest points from the table above.</p>`;
+      <p class="caption">100% means the reference level for each signal, not the percentage of people online. Lowest in window is the lowest observed measurement; missing samples are excluded. The brief uses the selected drop. Historical saved cases may retain previous exclusions.</p>`;
   }
 
   async function renderOutputs() {
     const r = state.result; if (!r) return;
-    const notes = { external: state.notes.filter((n) => n.text.trim()) };
+    const revision = state.outputRevision = (state.outputRevision || 0) + 1;
+    const notes = { external: state.notes.filter(n => n.text.trim() && /^https?:\/\/[^\s]+$/i.test(n.url.trim())).map(n => ({...n})) };
     const packet = C.buildPacket(r, state.focusId, notes);
     packet.fingerprint = await C.fingerprint(packet);
+    if (revision !== state.outputRevision) return;
     state.packet = packet;
     state.draft = C.renderDraftBrief(r, state.focusId, notes);
     const extra = $('#reviewer').value;
@@ -880,6 +889,8 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
 
   function focusOn(id) {
     if (state.focusId === id) return;
+    state.aiCtl?.abort(); state.auditCtl?.abort();
+    state.notes = []; renderNotes();
     state.focusId = id; state.ai = ''; $('#ai-text').value = ''; renderMd($('#ai-preview'), '');
     $('#audit-out').innerHTML = '<div class="empty">No audit yet.</div>';
     renderChart(); renderCandidates(); renderOutputs();
@@ -911,20 +922,24 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
 
   async function runAi() {
     if (!state.bundle) { toast('The writer prompt is not loaded'); return; }
+    const selected = state.result, focus = state.focusId;
+    const current = () => state.result === selected && state.focusId === focus;
     const text = await runSample(state.bundle, {
-      onText: (t) => { state.ai = t; $('#ai-text').value = t; throttledMd($('#ai-preview'), t); },
+      onText: (t) => { if (!current()) return; state.ai = t; $('#ai-text').value = t; throttledMd($('#ai-preview'), t); },
       statusEl: $('#ai-status'), runBtn: $('#ai-run'), stopBtn: $('#ai-stop'), ctlKey: 'aiCtl',
     });
-    if (text) { state.ai = text; $('#ai-text').value = text; renderMd($('#ai-preview'), text); renderOutputs(); }
+    if (text && current()) { state.ai = text; $('#ai-text').value = text; renderMd($('#ai-preview'), text); renderOutputs(); }
   }
   async function runAudit() {
     if (!state.auditor) { toast('The auditor prompt is not loaded'); return; }
     await renderOutputs();
+    const selected = state.result, focus = state.focusId;
+    const current = () => state.result === selected && state.focusId === focus;
     const text = await runSample(state.auditBundle, {
-      onText: (t) => throttledMd($('#audit-out'), t),
+      onText: (t) => { if (current()) throttledMd($('#audit-out'), t); },
       statusEl: $('#audit-status'), runBtn: $('#audit-run'), stopBtn: $('#audit-stop'), ctlKey: 'auditCtl',
     });
-    if (text) renderMd($('#audit-out'), text);
+    if (text && current()) renderMd($('#audit-out'), text);
   }
 
   /* ------------------------------------------------------------ events */
@@ -962,6 +977,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
       clearTimeout(noteTimer); noteTimer = setTimeout(renderOutputs, 300);
     });
     $('#notes').addEventListener('click', (ev) => { const i = ev.target.dataset.delNote; if (i == null) return; state.notes.splice(Number(i), 1); renderNotes(); renderOutputs(); });
+    $('#chart-scale').addEventListener('change', ev => { state.chartScale = ev.target.value; renderChart(); });
     $('#legend').addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-sig]'); if (!b) return;
       const ds = b.dataset.sig; state.hidden.has(ds) ? state.hidden.delete(ds) : state.hidden.add(ds);
@@ -1028,6 +1044,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     const [live] = await Promise.all([detectLive(), loadPrompts()]);
     state.mode = live ? 'live' : 'cases'; renderMode(); renderAiControls();
     await loadCase(CASES[0].id);
+    if (state.mode === 'live') setRange(7);
     if (location.hash.length > 1) selectTab(location.hash.slice(1));
   }
   init();
