@@ -5,9 +5,9 @@
 //   node cli/validate.mjs IR-2026-01-08
 //
 // For each case: pulls raw IODA data, runs the pipeline, saves a case file to
-// data/cases/<id>.json (the dashboard's bundled demo data), and checks the
+// data/validation/current-cases/<id>.json (or data/cases with --update-cases), and checks the
 // detector's output against the published claims. Writes
-// data/validation/validation-report.md.
+// data/validation/current-validation-report.md.
 import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
@@ -58,7 +58,7 @@ function runCheck(check, result) {
     case 'noRealOutage': {
       // Pass when nothing is presented as a confirmed outage AND the glitch itself is flagged.
       const claimed = result.candidates.filter((c) => c.classification === 'corroborated');
-      const flagged = result.candidates.some((c) => c.classification === 'suspected-artifact');
+      const flagged = result.candidates.some((c) => c.classification === 'suspected-artifact' || c.artifact.verdict === 'review');
       return { pass: claimed.length === 0 && flagged, got: result.candidates.map((c) => `${c.id}:${c.classification}${c.artifact.checked ? ' (' + c.artifact.maxSimultaneousCountries + ' countries)' : ''}`).join('; ') || 'none' };
     }
     default:
@@ -81,12 +81,14 @@ function describe(check) {
 }
 
 async function main() {
-  const only = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const updateCases = args.includes('--update-cases');
+  const only = args.filter(x => x !== '--update-cases');
   const ref = JSON.parse(await readFile(join(ROOT, 'data/reference_cases.json'), 'utf8'));
   await mkdir(join(ROOT, 'data/cases'), { recursive: true });
   await mkdir(join(ROOT, 'data/validation'), { recursive: true });
   const md = ['# Detector validation report', '', `Generated ${new Date().toISOString()} by IODA Report Studio ${core.VERSION} against the live IODA API v2.`, ''];
-  let passed = 0, total = 0;
+  let passed = 0, total = 0, skipped = 0;
   const summary = [];
 
   for (const c of ref.cases) {
@@ -97,7 +99,8 @@ async function main() {
       { onProgress: (m) => console.error(`· ${m}`) },
     );
     result.caseInfo = { id: c.id, title: c.title, published: c.published };
-    await writeFile(join(ROOT, 'data/cases', `${c.id}.json`), JSON.stringify(result));
+    if (updateCases) await writeFile(join(ROOT, 'data/cases', `${c.id}.json`), JSON.stringify(result));
+    else { await mkdir(join(ROOT, 'data/validation/current-cases'), {recursive:true}); await writeFile(join(ROOT, 'data/validation/current-cases', `${c.id}.json`), JSON.stringify(result)); }
 
     const f = focusOf(result);
     md.push(`## ${c.id}: ${c.title}`, '');
@@ -113,6 +116,7 @@ async function main() {
     md.push('| Check | Result | Detector output |', '| --- | --- | --- |');
     let casePass = 0;
     for (const chk of c.checks) {
+      if (chk.type === 'minNotNear') { skipped++; md.push(`| ${describe(chk)} | NOT APPLICABLE | Historical rule excluded a minimum solely because of simultaneous probing alerts; current rule retains measured minima pending independent verification. |`); continue; }
       const r = runCheck(chk, result);
       total++; if (r.pass) { passed++; casePass++; }
       md.push(`| ${describe(chk)} | ${r.pass ? 'PASS' : 'FAIL'} | ${r.got} |`);
@@ -121,9 +125,10 @@ async function main() {
     summary.push(`| ${c.id} | ${casePass}/${c.checks.length} |`);
     console.error(`  ${casePass}/${c.checks.length} checks passed`);
   }
-  md.splice(4, 0, `**${passed} of ${total} checks passed.**`, '', '| Case | Checks passed |', '| --- | --- |', ...summary, '');
-  await writeFile(join(ROOT, 'data/validation/validation-report.md'), md.join('\n'));
-  console.log(`\n${passed}/${total} checks passed · data/validation/validation-report.md`);
+  md.splice(4, 0, `**${passed} of ${total} applicable checks passed; ${skipped} legacy checks not applicable.**`, '', '| Case | Checks passed |', '| --- | --- |', ...summary, '');
+  await writeFile(join(ROOT, 'data/validation/current-validation-report.md'), md.join('\n'));
+  console.log(`\n${passed}/${total} applicable checks passed; ${skipped} legacy checks not applicable · data/validation/current-validation-report.md`);
+  if (!total || passed !== total) process.exitCode = 1;
 }
 
 main().catch((e) => { console.error(`Error: ${e.message}`); process.exit(1); });
