@@ -566,7 +566,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
   }
   function renderMode() {
     const chip = $('#mode-chip'); chip.dataset.mode = state.mode;
-    $('#mode-text').textContent = state.mode === 'live' ? 'Live IODA API' : state.mode === 'cases' ? 'Saved cases only' : 'Checking the IODA API…';
+    $('#mode-text').textContent = state.mode === 'live' ? (state.apiSlow ? 'Live IODA API (responding slowly)' : 'Live IODA API') : state.mode === 'cases' ? 'Saved cases only' : 'Checking the IODA API…';
     const off = state.mode !== 'live';
     $('#live-note').hidden = state.mode !== 'cases';
     $$('#query-form input, #query-form select, #query-form button').forEach((el) => { el.disabled = off || state.busy; });
@@ -580,10 +580,14 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
     $('#q-from').value = toLocalInput(q.from); $('#q-until').value = toLocalInput(q.until);
   }
 
+  // 'ok' | 'slow' | 'down'. The IODA API can take a minute to answer when busy, so a
+  // probe that merely times out stays live; only a fast failure (network/CORS error or
+  // a bad HTTP status) switches the studio to saved cases.
   async function detectLive() {
-    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 30000);
-    try { const r = await fetch(C.API + '/datasources/', { signal: ctl.signal }); return r.ok; }
-    catch (e) { return false; } finally { clearTimeout(timer); }
+    let timedOut = false;
+    const ctl = new AbortController(); const timer = setTimeout(() => { timedOut = true; ctl.abort(); }, 10000);
+    try { const r = await fetch(C.API + '/datasources/', { signal: ctl.signal }); return r.ok ? 'ok' : 'down'; }
+    catch (e) { return timedOut ? 'slow' : 'down'; } finally { clearTimeout(timer); }
   }
   async function loadPrompts() {
     const get = async (p) => { const r = await fetch(p); if (!r.ok) throw new Error(r.status); return r.text(); };
@@ -1041,8 +1045,8 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
   async function init() {
     loadPrefs(); renderMethod(); renderCases(); renderNotes(); setRange(7); renderMode(); bind();
     bootCapabilities();
-    const [live] = await Promise.all([detectLive(), loadPrompts()]);
-    state.mode = live ? 'live' : 'cases'; renderMode(); renderAiControls();
+    const [api] = await Promise.all([detectLive(), loadPrompts()]);
+    state.mode = api === 'down' ? 'cases' : 'live'; state.apiSlow = api === 'slow'; renderMode(); renderAiControls();
     await loadCase(CASES[0].id);
     if (state.mode === 'live') setRange(7);
     if (location.hash.length > 1) selectTab(location.hash.slice(1));
