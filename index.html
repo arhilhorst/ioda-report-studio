@@ -581,7 +581,7 @@ details.edit summary { cursor: pointer; font-size: 13px; color: var(--ink-2); ma
   }
 
   async function detectLive() {
-    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 6000);
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 30000);
     try { const r = await fetch(C.API + '/datasources/', { signal: ctl.signal }); return r.ok; }
     catch (e) { return false; } finally { clearTimeout(timer); }
   }
